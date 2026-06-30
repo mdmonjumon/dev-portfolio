@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import ProjectCard from '@/components/ProjectCard';
 import ContactForm from '@/components/ContactForm';
 import ParticleBackground from '@/components/ParticleBackground';
+import ThreeCanvas from '@/components/ThreeCanvas';
 import { 
   Code2, 
   Database, 
@@ -118,6 +119,9 @@ export default function Home() {
             {/* Visual Graphic */}
             <div className="md:col-span-5 flex justify-center">
               <div className="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
+                {/* Three.js Interactive 3D Canvas */}
+                <ThreeCanvas />
+
                 {/* Outer spin rings */}
                 <div className="absolute inset-0 rounded-full border border-dashed border-primary/25 animate-spin duration-30s" />
                 <div className="absolute inset-4 rounded-full border border-dashed border-secondary/25 animate-spin duration-15s reverse" />
