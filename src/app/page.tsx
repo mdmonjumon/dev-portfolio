@@ -34,6 +34,15 @@ const GithubIcon = ({ className }: { className?: string }) => (
 export default function Home() {
   const projects = [
     {
+      title: 'Chatly - Real-Time Chat Application',
+      description: 'A feature-rich real-time messaging application supporting one-to-one and group chats, typing indicators, double read ticks, image attachments, secure profile updates via Firebase, and infinite scroll pagination.',
+      tech: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.io', 'Firebase', 'React Query', 'Tailwind CSS'],
+      github: 'https://github.com/mdmonjumon/CHAT-APP-FRONTEND',
+      live: 'https://chatly-app.example.com',
+      category: 'MERN & Socket.io',
+      gradient: 'from-violet-500 to-fuchsia-600',
+    },
+    {
       title: 'TaskFlow - Project Manager',
       description: 'A full-stack collaborative project management application with real-time kanban boards, task assignments, and progress tracking dashboard.',
       tech: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.io', 'Tailwind CSS'],
