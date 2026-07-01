@@ -35,8 +35,23 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="night"
+      suppressHydrationWarning
       className={`${outfit.variable} ${inter.variable} h-full antialiased scroll-smooth`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  const savedTheme = localStorage.getItem('theme') || 'dark';
+                  document.documentElement.setAttribute('data-theme', savedTheme === 'light' ? 'light' : 'night');
+                } catch (e) {}
+              })()
+            `,
+          }}
+        />
+      </head>
       <body className="font-sans min-h-full flex flex-col bg-base-300 text-base-content selection:bg-primary selection:text-primary-content">
         {children}
       </body>

@@ -1,3 +1,7 @@
+'use client';
+
+import React from 'react';
+import Image from 'next/image';
 import { ExternalLink, Database, Server, Cpu } from 'lucide-react';
 
 const GithubIcon = ({ className }: { className?: string }) => (
@@ -21,54 +25,81 @@ interface ProjectCardProps {
     tech: string[];
     github?: string;
     live?: string;
+    image?: string;
     category: string;
-    gradient: string; // Gradient class for card header highlight
+    gradient: string;
   };
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    e.currentTarget.style.setProperty('--mouse-x', `${x}px`);
+    e.currentTarget.style.setProperty('--mouse-y', `${y}px`);
+  };
+
   return (
-    <div className="card bg-base-100/40 backdrop-blur-md border border-base-content/10 shadow-xl hover:shadow-2xl hover:shadow-primary/5 hover:border-primary/30 hover:-translate-y-2 transition-all duration-500 ease-out group flex flex-col h-full overflow-hidden relative">
-      {/* Glow highlight on card hover */}
-      <div className="absolute inset-0 bg-radial from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-      
-      {/* Premium top gradient line */}
-      <div className={`h-1.5 w-full bg-gradient-to-r ${project.gradient}`} />
+    <div 
+      onMouseMove={handleMouseMove}
+      className="bento-card flex flex-col h-full overflow-hidden relative group/card hover:shadow-[0_15px_45px_-12px_rgba(0,0,0,0.8)] transition-all duration-500 hover:border-white/10"
+    >
+      {/* Dynamic top gradient line accent based on project gradient */}
+      <div className={`h-[5px] w-full bg-gradient-to-r ${project.gradient}`} />
+
+      {/* Project Mockup Screenshot */}
+      {project.image && (
+        <div className="relative w-full h-48 sm:h-52 overflow-hidden border-b border-white/5 bg-slate-950/40">
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover transition-transform duration-700 group-hover/card:scale-105"
+            sizes="(max-width: 768px) 100vw, 500px"
+          />
+          {/* Subtle gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none" />
+        </div>
+      )}
+
+      {/* Subtle dynamic radial background glow on card hover */}
+      <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover/card:opacity-[0.03] transition-opacity duration-700 pointer-events-none -z-10`} />
       
       <div className="card-body p-6 sm:p-8 flex flex-col justify-between flex-grow relative z-10">
         <div>
           {/* Header Row: Category & Icon Integrations */}
-          <div className="flex justify-between items-center mb-4">
-            <span className={`badge text-[10px] font-bold tracking-widest uppercase py-2.5 px-3 bg-gradient-to-r ${project.gradient} text-white border-none shadow-sm shadow-black/10`}>
+          <div className="flex justify-between items-center mb-5">
+            <span className="text-[10px] font-black tracking-widest uppercase py-1.5 px-3 bg-white/5 text-zinc-300 rounded-lg border border-white/5 group-hover/card:border-white/10 transition-all duration-300">
               {project.category}
             </span>
-            <div className="flex gap-1.5 text-base-content/40 bg-base-200/50 p-1.5 rounded-lg border border-base-content/5">
-              {project.tech.includes('MongoDB') && <span title="MongoDB"><Database className="h-4 w-4 hover:text-primary transition-colors" /></span>}
-              {project.tech.includes('PostgreSQL') && <span title="PostgreSQL"><Database className="h-4 w-4 text-info hover:text-info-hover transition-colors" /></span>}
-              {project.tech.includes('Node.js') && <span title="Node.js"><Server className="h-4 w-4 text-success hover:text-success-hover transition-colors" /></span>}
-              {project.tech.includes('Next.js') && <span title="Next.js"><Cpu className="h-4 w-4 text-warning hover:text-warning-hover transition-colors" /></span>}
+            <div className="flex gap-2 text-zinc-400 bg-white/5 p-2 rounded-xl border border-white/5 group-hover/card:border-white/10 transition-all duration-300">
+              {project.tech.includes('MongoDB') && <Database className="h-4 w-4 hover:text-indigo-400 transition-colors cursor-help" title="MongoDB" />}
+              {project.tech.includes('PostgreSQL') && <Database className="h-4 w-4 hover:text-cyan-400 transition-colors cursor-help" title="PostgreSQL" />}
+              {project.tech.includes('Node.js') && <Server className="h-4 w-4 hover:text-purple-400 transition-colors cursor-help" title="Node.js" />}
+              {project.tech.includes('Next.js') && <Cpu className="h-4 w-4 hover:text-emerald-400 transition-colors cursor-help" title="Next.js" />}
             </div>
           </div>
 
           {/* Title */}
-          <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-base-content group-hover:text-primary transition-colors duration-300">
+          <h3 className="text-xl sm:text-2xl font-black tracking-tight text-white group-hover/card:text-indigo-300 transition-colors duration-300">
             {project.title}
           </h3>
 
           {/* Description */}
-          <p className="text-base-content/70 text-sm mt-3 leading-relaxed font-medium">
+          <p className="text-zinc-400 text-sm mt-3.5 leading-relaxed font-medium">
             {project.description}
           </p>
         </div>
 
         {/* Badges & Actions Footer */}
         <div className="mt-8">
-          {/* Technology badges */}
-          <div className="flex flex-wrap gap-1.5 mb-6">
+          {/* Technology badges: developer spec tags */}
+          <div className="flex flex-wrap gap-2 mb-6">
             {project.tech.map((t) => (
               <span 
                 key={t} 
-                className="text-[11px] font-semibold tracking-wide py-1 px-2.5 bg-base-300/40 text-base-content/85 rounded-md border border-base-content/5 hover:border-primary/30 hover:text-primary transition-colors duration-300 cursor-default"
+                className="text-[10px] font-bold tracking-wider py-1 px-2.5 bg-white/5 text-zinc-400 rounded-lg border border-white/5 hover:border-white/10 hover:text-white transition-all duration-300 cursor-default select-none uppercase"
               >
                 {t}
               </span>
@@ -76,19 +107,19 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </div>
 
           {/* Action Links */}
-          <div className="flex items-center justify-between border-t border-base-content/10 pt-5">
+          <div className="flex items-center justify-between border-t border-white/5 pt-5">
             {project.github ? (
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-ghost btn-sm gap-2 text-base-content/75 hover:text-primary hover:bg-base-200 border border-base-content/10 hover:border-primary/30 transition-all duration-300 rounded-lg px-4"
+                className="btn btn-ghost btn-sm gap-2 text-zinc-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-300 rounded-xl px-4 py-1.5 font-bold hover:scale-105 active:scale-95"
               >
-                <GithubIcon className="h-4 w-4 transition-transform group-hover:rotate-12" />
+                <GithubIcon className="h-4 w-4 transition-transform duration-305 group-hover/card:rotate-12" />
                 Code
               </a>
             ) : (
-              <span className="text-xs text-base-content/40 font-medium italic select-none">Private Repo</span>
+              <span className="text-xs text-zinc-500 font-medium italic select-none">Private Repo</span>
             )}
 
             {project.live ? (
@@ -96,13 +127,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`btn btn-sm gap-2 bg-gradient-to-r ${project.gradient} hover:brightness-110 border-0 text-white font-bold transition-all duration-300 hover:scale-105 active:scale-95 shadow-md shadow-primary/10 rounded-lg px-4`}
+                className={`btn btn-sm gap-2 bg-gradient-to-r ${project.gradient} hover:brightness-110 border-none text-white font-extrabold transition-all duration-305 hover:scale-105 active:scale-95 shadow-md shadow-indigo-500/10 rounded-xl px-4 py-1.5`}
               >
                 <ExternalLink className="h-4 w-4" />
                 Live Demo
               </a>
             ) : (
-              <span className="text-xs text-base-content/40 font-medium italic select-none font-sans">Internal Project</span>
+              <span className="text-xs text-zinc-500 font-medium italic select-none">Internal Project</span>
             )}
           </div>
         </div>
